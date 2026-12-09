@@ -59,4 +59,4 @@ class Decision(Input):
     search_id: str = Field(min_length=1)
     event_id: str | None = None
     approved: StrictBool
-    write_calendar: StrictBool = False
+    write_calendar: StrictBool = False  

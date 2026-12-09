@@ -132,6 +132,7 @@ record.py's record
 ---------------------
 
 Things to take care for updating google calendar:
+
 | Status --> Meaning 
 
 | `preview` --> Calendar entry was only previewed |

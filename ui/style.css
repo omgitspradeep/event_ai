@@ -1,0 +1,113 @@
+* {box-sizing:border-box}
+:root {--ink:#142337;--muted:#546479;--line:#dce3e7;--green:#096858;--mint:#def4ea}
+body {margin:0;background:#f5f7f8;color:var(--ink);font:15px/1.5 "Segoe UI",Arial,sans-serif}
+.wrap {max-width:1260px;margin:auto;padding:0 32px}
+header {background:white;border-bottom:1px solid var(--line)}
+.bar,.heading,.buttons,.add,.actions,.brand,.wave {display:flex;align-items:center;gap:10px}
+.bar,.heading {justify-content:space-between}
+.bar {height:68px}
+.brand {font-size:25px;letter-spacing:-1px}
+.wave {gap:3px;height:34px}
+.wave i {width:4px;background:var(--green);border-radius:5px;height:12px}
+.wave i:nth-child(2){height:24px}
+.wave i:nth-child(3){height:33px}
+.wave i:nth-child(4){height:19px}
+.hero {margin:24px 0;padding:32px 38px;border-radius:17px;color:white;
+ background:linear-gradient(90deg,#0b1929 5%,rgba(11,25,41,.9) 33%,transparent 74%),url(stage.webp) center 44%/cover #0b1929}
+.hero span {color:#a4ead2;font-size:12px;font-weight:700;letter-spacing:2px}
+h1 {font:normal clamp(36px,5vw,60px)/1.15 Georgia,serif;margin:10px 0;letter-spacing:-1.7px}
+.hero p {margin:0;color:#eef4f6;max-width:55%}
+.layout {display:grid;grid-template-columns:310px minmax(0,1fr);gap:24px;align-items:start;margin-bottom:48px}
+.panel,dialog {border:1px solid var(--line);border-radius:15px;background:white;box-shadow:0 2px 5px #15273b06}
+.panel {overflow:hidden}
+#filters {padding:22px}
+h2 {font-size:20px;margin:0;letter-spacing:-.45px}
+label,summary {display:block;font-weight:600;font-size:14px;margin:17px 0 6px}
+input,button {font:inherit;color:inherit}
+input:not([type=checkbox]) {width:100%;min-width:0;padding:10px 11px;border:1px solid #bfcbd2;border-radius:8px;background:white}
+input[type=checkbox] {accent-color:var(--green);width:17px;height:17px;flex:none;margin:2px 0}
+.check {display:flex;gap:8px;font-weight:400;margin:12px 0 18px}
+button {cursor:pointer;border:1px solid var(--line);background:white;border-radius:8px;padding:8px 13px;font-size:14px;font-weight:600}
+button:hover:enabled {filter:brightness(.94);text-decoration:underline}
+button:disabled {opacity:.49;cursor:default}
+:focus-visible {outline:3px solid #078fba;outline-offset:2px}
+.primary {background:var(--green);color:white;border-color:var(--green)}
+.plain {color:var(--green);border:none;padding:5px}
+#add {font-size:21px;padding:5px 15px}
+#tags {display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+#tags button {border:0;border-radius:20px;padding:5px 12px;background:var(--mint);color:#075748;overflow-wrap:anywhere}
+details {border-top:1px solid var(--line);padding:12px 0}
+summary {display:list-item;cursor:pointer;margin:0}
+details small {margin:9px 0}
+#search {width:100%;padding:12px;margin-top:12px;font-size:16px}
+.lists {display:grid;gap:20px;min-width:0;grid-template-columns:minmax(0,1fr)}
+.heading {padding:19px 22px}
+h2 span {display:inline-block;font:600 13px/24px Arial;vertical-align:middle;text-align:center;min-width:25px;margin-left:5px;border-radius:14px;background:#edf2f5;color:#42576a}
+#total {background:var(--mint);color:var(--green)}
+table {width:100%;border-collapse:collapse;text-align:left;font-size:14px}
+td,th {padding:16px 10px;border-top:1px solid #e6ebee}
+th {background:#f7f9fa;color:var(--muted);font-size:12px;font-weight:600;padding-block:10px}
+td:first-child,th:first-child {padding-left:22px}
+td:last-child,th:last-child {padding-right:22px}
+td:first-child {width:36%;overflow-wrap:anywhere}
+td strong {font-size:15px}
+small {display:block;font-size:13px;color:var(--muted);margin-top:4px}
+a {color:var(--green);text-underline-offset:3px}
+td strong a {color:var(--ink);text-decoration:none}
+a:hover {text-decoration:underline}
+.actions {gap:5px}
+.remove {border:0;color:var(--muted);font-size:21px;padding:2px 8px}
+.empty {padding:30px 22px 37px;margin:0;text-align:center;color:var(--muted);border-top:1px solid var(--line)}
+footer:not(:empty) {border-top:1px solid var(--line);padding:12px 22px;font-size:13px;color:var(--muted)}
+#notice:empty {display:none}
+#notice {background:#e2f2ee;padding:12px 16px;border-radius:10px;overflow-wrap:anywhere}
+#notice.error {background:#fff0d9;color:#713708}
+dialog {width:min(430px,92vw);padding:26px;color:inherit}
+dialog::backdrop {background:#08172688}
+#message {white-space:pre-line}
+.buttons {justify-content:flex-end}
+@media(max-width:1000px){
+ .layout {grid-template-columns:270px minmax(0,1fr);gap:14px}
+ .wrap {padding:0 16px}
+ table,tbody,td,tr {display:block}
+ thead {position:absolute;clip-path:inset(50%);height:1px;overflow:hidden}
+ tr {padding:14px 20px;border-top:1px solid var(--line)}
+ td,td:first-child,td:last-child {width:100%;padding:3px 0;border:none}
+}
+@media(max-width:700px){
+ .layout {grid-template-columns:1fr}
+ .hero {padding:24px 20px;background-position:62% center}
+ .hero p {max-width:78%;text-shadow:0 1px 5px black}
+ .bar {height:56px}
+ .brand {font-size:21px}
+ .heading {padding:16px}
+ h2 {font-size:18px}
+ .plain {font-size:13px}
+}
+
+/* Warm paper, dark cherry buttons and a small gig-poster masthead. */
+:root {--ink:#29221f;--muted:#655f59;--line:#ded7ce;--green:#88273b;--mint:#f6e6e8}
+body {background:#faf8f3}
+header {background:transparent}
+.wrap {max-width:1190px}
+.brand {font:bold 30px Georgia,serif}
+.hero {border-radius:4px;background-image:linear-gradient(90deg,#241819 3%,#241819ed 30%,transparent 77%),url(stage.webp);padding:23px 28px}
+.hero span {color:#ffd497;letter-spacing:1.6px}
+h1 {font-size:clamp(32px,4vw,49px);margin:4px 0 6px}
+h2 {font:normal 24px Georgia,serif;letter-spacing:-.55px}
+.panel,dialog {border-radius:6px;box-shadow:none}
+button,input:not([type=checkbox]) {border-radius:5px}
+#tags button {color:var(--green)}
+th {background:#f6f3ee;color:#514943}
+td,th {border-color:var(--line)}
+td strong a {text-decoration:underline;text-decoration-color:#c8b6ad}
+#notice {background:#eaf2e9}
+#total {background:#e6efe6;color:#275237}
+.heading {gap:6px}
+.heading span {font-family:Arial,sans-serif}
+@media(max-width:700px){
+ .hero {padding:20px;background-image:linear-gradient(90deg,#241819fa,#24181980),url(stage.webp)}
+ h2 {font-size:21px}
+ .brand {font-size:24px}
+ .bar button {max-width:60%}
+}
