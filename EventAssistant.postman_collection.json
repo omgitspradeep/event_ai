@@ -1,0 +1,143 @@
+{
+  "info": {
+    "name": "Event Assistant | Local",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base",
+      "value": "http://127.0.0.1:8000"
+    }
+  ],
+  "item": [
+    {
+      "name": "1 Health",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/health"
+      }
+    },
+    {
+      "name": "2 Search",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/search",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"location\": {\n    \"city\": \"London\",\n    \"country_code\": \"GB\"\n  },\n  \"interests\": [\n    \"jazz\"\n  ],\n  \"budget\": {\n    \"max\": 50,\n    \"currency\": \"GBP\"\n  },\n  \"use_user_pref_info\": false,\n  \"user_pref_info\": {\n    \"preferred_style\": \"bebop\"\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.collectionVariables.unset(\"search_id\");",
+              "pm.collectionVariables.unset(\"event_id\");",
+              "const result = pm.response.json();",
+              "if (result.search_id && result.options.length) {",
+              "  pm.collectionVariables.set(\"search_id\", result.search_id);",
+              "  pm.collectionVariables.set(\"event_id\", result.options[0].id);",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "3 Search with preferences",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/search",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"location\": {\n    \"city\": \"London\",\n    \"country_code\": \"GB\"\n  },\n  \"interests\": [\n    \"jazz\"\n  ],\n  \"budget\": {\n    \"max\": 50,\n    \"currency\": \"GBP\"\n  },\n  \"use_user_pref_info\": true,\n  \"user_pref_info\": {\n    \"preferred_style\": \"bebop\"\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.collectionVariables.unset(\"search_id\");",
+              "pm.collectionVariables.unset(\"event_id\");",
+              "const result = pm.response.json();",
+              "if (result.search_id && result.options.length) {",
+              "  pm.collectionVariables.set(\"search_id\", result.search_id);",
+              "  pm.collectionVariables.set(\"event_id\", result.options[0].id);",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "4 Preview selected event",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/approve",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"search_id\": \"{{search_id}}\",\n  \"event_id\": \"{{event_id}}\",\n  \"approved\": true,\n  \"write_calendar\": false\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "5 Decline",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/approve",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"search_id\": \"{{search_id}}\",\n  \"event_id\": \"{{event_id}}\",\n  \"approved\": false,\n  \"write_calendar\": false\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    }
+  ]
+}
