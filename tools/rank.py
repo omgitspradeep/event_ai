@@ -9,5 +9,4 @@ def score(event):
 
 def rank(events):
     ordered = sorted(events, key=lambda e: (-score(e), e["start"], e["id"]))
-    return [dict(e, rank=i, score=score(e))
-            for i, e in enumerate(ordered[:3], start=1)]
+    return [dict(e, rank=i, score=score(e)) for i, e in enumerate(ordered[:3], start=1)]

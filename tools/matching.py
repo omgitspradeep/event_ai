@@ -19,16 +19,23 @@ def encoder():
 
 
 def match(request, events):
+    # texts = event+title + event_artist + event_style
     texts = [" ".join(str(e.get(k) or "") for k in ("title", "artist", "style"))
              for e in events]
+    #for text in texts:
+    #    print("Text:  ", text)
     interests = list(dict.fromkeys(s.casefold() for s in request.interests))
+    
+
     scores = [None] * len(events)
+
     if events and os.getenv("SEMANTIC") == "1":
         vectors = encoder().encode(interests + texts, normalize_embeddings=True)
         split = len(interests)
         similarities = vectors[split:] @ vectors[:split].T
         scores = [round(float(x), 4) for x in similarities.max(axis=1)]
     prefs = request.user_pref_info if request.use_user_pref_info else None
+
     result = []
     for event, text, similarity in zip(events, texts, scores):
         hits = [s for s in interests if contains(text, s)]

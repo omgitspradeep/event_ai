@@ -1,0 +1,160 @@
+workflow.py: LangGraph file explains how the agents execute.
+storage.pu: storage file explains how information is saved.
+
+Postman → FastAPI → LangGraph → save_search agent → SQLite database
+
+----------------------------------------------------------
+set FEED=demo
+set USE_OLLAMA=0
+set SEMANTIC=0
+set CALENDAR=preview
+Run server: python -m uvicorn main:app --host 127.0.0.1 --port 8000
+Debug mode: python -m uvicorn main:app --reload --log-level debug
+----------------------------------------------------------
+CMD prompt:
+===================
+set FEED=live
+set USE_OLLAMA=1
+set CALENDAR=google
+python -m uvicorn main:app --reload
+----------------------------------------------------------
+
+if using power shell use:
+========================
+$env:FEED="live"
+$env:USE_OLLAMA="1"
+$env:SEMANTIC="0"
+$env:CALENDAR="google"
+
+python -m uvicorn main:app --reload
+---------------------------------------
+Note: Semantic matching helps the Preference Matching Agent understand the meaning and similarity of words, even when the exact words differ.
+London Jazz Night -> match
+Bebop Live Concert -> possible match
+So,
+semantic_requested: false	Uses keyword matching.
+semantic_requested: true	Uses both keyword and semantic matching.
+
+how to enable semantic:
+---------------------
+python -m pip install -r semantic.txt
+$env:SEMANTIC="1"
+python -m uvicorn main:app --reload
+python -m uvicorn main:app --reload --log-level debug
+--------------------------------------
+Semantic matching makes our recommendation system more intelligent and gives us an AI technique to evaluate academically
+
+Note: semantic matching can only compare events already retrieved by the Discovery Agent. 
+Searching for football still requires a football event data source
+
+VERIFY: 
+==========================================================================
+
+api:-  http://127.0.0.1:8000/health 
+
+{
+ "status": "running",
+ "feed": "demo",
+ "ollama_requested": false,
+ "semantic_requested": false,
+ "calendar": "preview"
+}
+
+
+------------------------------------------------
+api: http://localhost:8000/search
+
+{
+ "location": {
+ "city": "London",
+ "country_code": "GB"
+ },
+ "interests": [
+ "jazz"
+ ],
+ "budget": {
+ "max": 50,
+ "currency": "GBP"
+ },
+ "use_user_pref_info": false,
+ "user_pref_info": {
+ "preferred_style": "bebop"
+ }
+
+
+Run: 
+uvicorn main:app --reload --log-level debug
+
+
+------------------
+in demo:
+----------
+tam will get first priority if post api body is.
+{
+  "location": {
+    "city": "London",
+    "country_code": "GB"
+  },
+  "interests": ["jazz", "blues"],
+  "budget": {
+    "max": 50,
+    "currency": "GBP"
+  },
+  "use_user_pref_info": true,
+  "user_pref_info": {
+    "preferred_style": "tam",
+    "preferred_venue": "Blue Note London"
+  }
+}
+----------
+It get least priority if we put:
+  "use_user_pref_info": false,
+
+----
+
+
+Confirming the event:
+
+API-> POST: http://localhost:8000/approve
+Data-> 
+{
+  "search_id": "4787d7abdd99431884abf9f35fdb4284",
+  "event_id": "the-gipsy-hillpickers-acoustic-jazz-ragtime-gypsy-swing-2026-12-09-the-cave-at-khachapuri",
+  "approved": true,
+  "write_calendar": false
+}
+
+---------------------
+In table "decisions" two new rows will be created by "Booking Agent" and "Confirmation Agent" respectively via approval.py.
+Booking agent's row has status : Approved.
+Confirmation Agent's row has status: Preview. (because we did not add it in google calendar.)
+record.py's record
+---------------------
+
+Things to take care for updating google calendar:
+| Status --> Meaning 
+
+| `preview` --> Calendar entry was only previewed |
+| `calendar_disabled` --> Google Calendar integration is disabled |
+| `calendar_unconfirmed` --> Google Calendar operation failed or could not be confirmed |
+| `calendar_added` --> Event successfully added |
+| `already_in_calendar` --> Event already exists according to the application |
+| `demo_preview_only` --> Demo events cannot be added |
+
+Google authentication: Project must have these files:
+
+private/
+├── credentials.json
+├── token.json
+└── events.db
+
+If token.json is missing, run: python google_login.py and complete the authentication. add the gmail id you want to access calendar of.
+Once approved, we can see the token.json.
+now hit the api:  http://localhost:8000/approve with
+
+{
+  "search_id": "4787d7abdd99431884abf9f35fdb4284",
+  "event_id": "the-gipsy-hillpickers-acoustic-jazz-ragtime-gypsy-swing-2026-12-09-the-cave-at-khachapuri",
+  "approved": true,
+  "write_calendar": true
+}
